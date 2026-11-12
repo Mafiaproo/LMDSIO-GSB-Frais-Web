@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\FraisController;
 use Illuminate\Support\Facades\Route;
+
+// ROUTES GET
 
 Route::get('/', function () {
     return view('home');
@@ -8,6 +11,14 @@ Route::get('/', function () {
 
 Route::get('/connecter', [ \App\Http\Controllers\VisiteurController::class, 'Login']);
 
+Route::get('/deconnecter', [\App\Http\Controllers\VisiteurController::class, 'logout']);
+
+Route::get('/listerFrais', [FraisController::class, 'listFrais']);
+
+Route::get('/ajouterFrais', [FraisController::class, 'addFrais']);
+
+// ROUTES POST
+
 Route::post('/authentifier', [\App\Http\Controllers\VisiteurController::class, 'auth']);
 
-Route::get('/deconnecter', [\App\Http\Controllers\VisiteurController::class, 'logout']);
+Route::post('/validerFrais', [FraisController::class, 'validFrais']);
