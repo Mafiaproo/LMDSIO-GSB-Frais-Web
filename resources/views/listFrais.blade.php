@@ -6,6 +6,8 @@
         <thead>
             <tr>
                 <th scope="col">Mois</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Date Modification</th>
                 <th scope="col">Montant saisi</th>
                 <th scope="col">Nb justificatifs</th>
                 <th scope="col">Montant validé</th>
@@ -18,11 +20,13 @@
             @foreach($fiches as $frais)
                 <tr>
                     <td>{{ $frais->anneemois }}</td>
+                    <td>{{ $frais->titre }}</td>
+                    <td>{{ $frais->datemodification }}</td>
                     <td></td>
                     <td>{{ $frais->nbjustificatifs }}</td>
                     <td>{{ $frais->montantvalide }}</td>
-                    <td>{{ $frais->id_etat }}</td>
-                    <td></td>
+                    <td>{{ $frais->lib_etat }}</td>
+                    <td><a href="{{ url('/editerFrais/' . $frais->id_frais) }}">Edite</a></td>
                 </tr>
             @endforeach
         </tbody>
