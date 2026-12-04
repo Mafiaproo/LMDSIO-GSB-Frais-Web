@@ -27,8 +27,8 @@
                 </div>
                 <br/>
                 <div class="col-md-12 col-md-offset-3">
-                    <a href="" class="btn btn-info @if(!$frais->id_frais) disabled @endif">Frais hors forfait</a>
-                    <a href="" class="btn btn-info @if(!$frais->id_frais) disabled @endif">Frais au forfait</a>
+                    <a class="btn btn-info" @if(!$frais->id_frais) disabled @else href="{{ url('/listerFraisHF/' . $frais->id_frais) }}" @endif">Frais hors forfait</a>
+                    <a class="btn btn-info" @if(!$frais->id_frais) disabled @endif">Frais au forfait</a>
                 </div>
             </div>
             <div class="form-group">
