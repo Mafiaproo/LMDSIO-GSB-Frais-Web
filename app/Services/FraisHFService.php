@@ -36,4 +36,31 @@ class FraisHFService
             throw new UserException($usermessage, $exception->getMessage(), $exception->getCode());
         }
     }
+
+    public function getFraisHF(string $id)
+    {
+        try {
+            $fraisHF = FraisHF::query()->find($id);
+
+            return $fraisHF;
+        }
+        catch (QueryException $exception)
+        {
+            $usermessage = "Une erreur est survenue lors de la récupération du frais hors forfait";
+            throw new UserException($usermessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
+    public function saveFraisHF(FraisHF $fraishf)
+    {
+        try
+        {
+            $fraishf->save();
+        }
+        catch (QueryException $exception)
+        {
+            $userMessage = "Erreur de sauvegarde à la base de données";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
 }

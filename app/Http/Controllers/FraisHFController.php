@@ -45,4 +45,52 @@ class FraisHFController extends Controller
             return view('error', compact('exception'));
         }
     }
+
+    public function editFraisHF(string $id)
+    {
+        try {
+            $service = new FraisHFService();
+
+            $fraishf = $service->getFraisHF($id);
+
+            return view('formFraisHF', compact('fraishf'));
+        }
+        catch (Exception $exception)
+        {
+            return view('error', compact('exception'));
+        }
+    }
+
+    public function validateFraisHF(Request $req)
+    {
+        try {
+            $service = new FraisHFService();
+            $id_fraishf = $req->input('id');
+            $idfrais = $req->input('idfrais');
+
+
+            if($id_fraishf)
+            {
+                $fraishf = $service->getFraisHF($id_fraishf);
+            }
+            else
+            {
+                $fraishf = new FraisHF();
+            }
+
+            $fraishf->id_frais = $idfrais;
+
+            $fraishf->date_fraishorsforfait = $req->input('date');
+
+            $fraishf->lib_fraishorsforfait = $req->input('libelle');
+
+            $service->saveFraisHF($fraishf);
+
+            return redirect(route('listFraisHF', $fraishf->id_frais));
+        }
+        catch (Exception $exception)
+        {
+            return view('error', compact('exception'));
+        }
+    }
 }
